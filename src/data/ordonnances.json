@@ -1,0 +1,20 @@
+[
+  {
+    "id": "o888",
+    "patientId": "u_patient_demo",
+    "medecinId": "u_medecin_demo",
+    "medicaments": [
+      {
+        "idMedicament": "m001",
+        "quantiteParJour": 2,
+        "duree": 5
+      },
+      {
+        "idMedicament": "m002",
+        "quantiteParJour": 1,
+        "duree": 3
+      }
+    ],
+    "date": "2025-01-20"
+  }
+]

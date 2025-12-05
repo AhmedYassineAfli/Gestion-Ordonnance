@@ -5,6 +5,7 @@ import { StatusBar } from "expo-status-bar";
 import { View, ActivityIndicator, StyleSheet } from "react-native";
 import AppNavigator from "./src/navigation/AppNavigator";
 import { useAuthStore } from "./src/store/authStore";
+import { registerForPushNotificationsAsync } from "./src/utils/notificationHelper";
 
 export default function App() {
   const [isReady, setIsReady] = useState(false);
@@ -13,6 +14,7 @@ export default function App() {
   useEffect(() => {
     const initApp = async () => {
       await initializeAuth();
+      await registerForPushNotificationsAsync();
       setIsReady(true);
     };
     initApp();

@@ -19,6 +19,7 @@ export default function CommandeListScreen({ navigation }) {
   const getStatusColor = (status) => {
     switch (status) {
       case 'en_attente': return colors.warning;
+      case 'acceptee': return colors.secondary;
       case 'prete': return colors.primary;
       case 'livree': return colors.success;
       default: return colors.textLight;

@@ -6,6 +6,8 @@ import Button from "../../components/common/Button";
 import Card from "../../components/common/Card";
 import { colors, spacing, typography } from "../../styles/theme";
 
+import { LinearGradient } from "expo-linear-gradient";
+
 export default function OrdonnanceListScreen({ navigation }) {
   const [ordonnances, setOrdonnances] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -41,45 +43,47 @@ export default function OrdonnanceListScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Mes Ordonnances</Text>
-        <Text style={styles.subtitle}>Retrouvez votre historique médical</Text>
-      </View>
+    <LinearGradient colors={[colors.bgGradientStart, colors.bgGradientEnd]} style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Mes Ordonnances</Text>
+          <Text style={styles.subtitle}>Retrouvez votre historique médical</Text>
+        </View>
 
-      <View style={styles.actionContainer}>
-        <Button
-          title="📦 Voir mes commandes"
-          onPress={() => navigation.navigate("PatientCommandeList")}
-          variant="secondary"
-        />
-      </View>
+        <View style={styles.actionContainer}>
+          <Button
+            title="📦 Voir mes commandes"
+            onPress={() => navigation.navigate("PatientCommandeList")}
+            variant="secondary"
+          />
+        </View>
 
-      {loading ? (
-        <Text style={styles.loading}>Chargement...</Text>
-      ) : (
-        <FlatList
-          data={ordonnances}
-          keyExtractor={(item) => item.id}
-          renderItem={renderItem}
-          contentContainerStyle={styles.list}
-          showsVerticalScrollIndicator={false}
-        />
-      )}
-    </SafeAreaView>
+        {loading ? (
+          <Text style={styles.loading}>Chargement...</Text>
+        ) : (
+          <FlatList
+            data={ordonnances}
+            keyExtractor={(item) => item.id}
+            renderItem={renderItem}
+            contentContainerStyle={styles.list}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background
+  },
+  safeArea: {
+    flex: 1,
   },
   header: {
     padding: spacing.l,
-    backgroundColor: colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
+    
   },
   title: {
     ...typography.h1,

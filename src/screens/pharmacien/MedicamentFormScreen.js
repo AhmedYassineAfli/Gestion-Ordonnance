@@ -5,6 +5,8 @@ import Button from "../../components/common/Button";
 import { useMedicamentStore } from "../../store/medicamentStore";
 import { colors, spacing, typography } from "../../styles/theme";
 
+import { LinearGradient } from "expo-linear-gradient";
+
 export default function MedicamentFormScreen({ route, navigation }) {
   const { mode, medicament } = route.params || {};
   const { addMed, updateMed, deleteMed } = useMedicamentStore();
@@ -58,64 +60,68 @@ export default function MedicamentFormScreen({ route, navigation }) {
   };
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <Text style={styles.title}>
-          {isEdit ? "Modifier le médicament" : "Ajouter un médicament"}
-        </Text>
-        <Text style={styles.subtitle}>
-          {isEdit ? "Mettez à jour les informations du médicament." : "Remplissez les détails du nouveau médicament."}
-        </Text>
+    <LinearGradient colors={[colors.bgGradientStart, colors.bgGradientEnd]} style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <Text style={styles.title}>
+            {isEdit ? "Modifier le médicament" : "Ajouter un médicament"}
+          </Text>
+          <Text style={styles.subtitle}>
+            {isEdit ? "Mettez à jour les informations du médicament." : "Remplissez les détails du nouveau médicament."}
+          </Text>
 
-        <View style={styles.form}>
-          <Input
-            label="Nom du médicament"
-            placeholder="Ex: Doliprane"
-            value={nom}
-            onChangeText={setNom}
-          />
-          <Input
-            label="Dosage"
-            placeholder="Ex: 1000mg"
-            value={dosage}
-            onChangeText={setDosage}
-          />
-          <Input
-            label="Forme"
-            placeholder="Ex: Comprimé"
-            value={forme}
-            onChangeText={setForme}
-          />
-          <Input
-            label="Quantité en stock"
-            placeholder="0"
-            value={quantiteStock}
-            onChangeText={setQuantiteStock}
-            keyboardType="numeric"
-          />
-        </View>
-
-        <View style={styles.actions}>
-          <Button title="💾 Enregistrer" onPress={handleSave} />
-
-          {isEdit && (
-            <Button
-              title="🗑️ Supprimer"
-              onPress={handleDelete}
-              variant="secondary"
-              style={styles.deleteButton}
+          <View style={styles.form}>
+            <Input
+              label="Nom du médicament"
+              placeholder="Ex: Doliprane"
+              value={nom}
+              onChangeText={setNom}
             />
-          )}
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+            <Input
+              label="Dosage"
+              placeholder="Ex: 1000mg"
+              value={dosage}
+              onChangeText={setDosage}
+            />
+            <Input
+              label="Forme"
+              placeholder="Ex: Comprimé"
+              value={forme}
+              onChangeText={setForme}
+            />
+            <Input
+              label="Quantité en stock"
+              placeholder="0"
+              value={quantiteStock}
+              onChangeText={setQuantiteStock}
+              keyboardType="numeric"
+            />
+          </View>
+
+          <View style={styles.actions}>
+            <Button title="💾 Enregistrer" onPress={handleSave} />
+
+            {isEdit && (
+              <Button
+                title="🗑️ Supprimer"
+                onPress={handleDelete}
+                variant="secondary"
+                style={styles.deleteButton}
+              />
+            )}
+          </View>
+        </ScrollView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background
+  },
+  safeArea: {
+    flex: 1,
   },
   content: {
     padding: spacing.l,

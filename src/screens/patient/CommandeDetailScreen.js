@@ -3,49 +3,55 @@ import { View, Text, StyleSheet, SafeAreaView, ScrollView } from "react-native";
 import Card from "../../components/common/Card";
 import { colors, spacing, typography } from "../../styles/theme";
 
+import { LinearGradient } from "expo-linear-gradient";
+
 export default function CommandeDetailScreen({ route }) {
   const { commande } = route.params;
 
   return (
-    <SafeAreaView style={styles.container}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.header}>
-          <Text style={styles.title}>Commande #{commande.id}</Text>
-          <Text style={styles.date}>📅 {commande.dateCreation}</Text>
-        </View>
+    <LinearGradient colors={[colors.bgGradientStart, colors.bgGradientEnd]} style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <View style={styles.header}>
+            <Text style={styles.title}>Commande #{commande.id}</Text>
+            <Text style={styles.date}>📅 {commande.dateCreation}</Text>
+          </View>
 
-        <Card style={styles.section}>
-          <Text style={styles.label}>Statut</Text>
-          <Text style={styles.value}>{commande.status.toUpperCase().replace('_', ' ')}</Text>
-        </Card>
-
-        <Card style={styles.section}>
-          <Text style={styles.label}>Ordonnance liée</Text>
-          <Text style={styles.value}>#{commande.ordonnanceId}</Text>
-        </Card>
-
-        {commande.adresseLivraison && (
           <Card style={styles.section}>
-            <Text style={styles.label}>Adresse de livraison</Text>
-            <Text style={styles.value}>{commande.adresseLivraison}</Text>
+            <Text style={styles.label}>Statut</Text>
+            <Text style={styles.value}>{commande.status.toUpperCase().replace('_', ' ')}</Text>
           </Card>
-        )}
 
-        {commande.remarques && (
           <Card style={styles.section}>
-            <Text style={styles.label}>Remarques</Text>
-            <Text style={styles.value}>{commande.remarques}</Text>
+            <Text style={styles.label}>Ordonnance liée</Text>
+            <Text style={styles.value}>#{commande.ordonnanceId}</Text>
           </Card>
-        )}
-      </ScrollView>
-    </SafeAreaView>
+
+          {commande.adresseLivraison && (
+            <Card style={styles.section}>
+              <Text style={styles.label}>Adresse de livraison</Text>
+              <Text style={styles.value}>{commande.adresseLivraison}</Text>
+            </Card>
+          )}
+
+          {commande.remarques && (
+            <Card style={styles.section}>
+              <Text style={styles.label}>Remarques</Text>
+              <Text style={styles.value}>{commande.remarques}</Text>
+            </Card>
+          )}
+        </ScrollView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background
+  },
+  safeArea: {
+    flex: 1,
   },
   content: {
     padding: spacing.l,

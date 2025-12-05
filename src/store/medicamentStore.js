@@ -29,5 +29,15 @@ export const useMedicamentStore = create((set) => ({
   deleteMed: async (id) => {
     const updated = await deleteMedicament(id);
     set({ medicaments: updated });
+  },
+
+  decrementStock: async (id, quantity) => {
+    const meds = await getMedicaments();
+    const med = meds.find((m) => m.id === id);
+    if (med) {
+      const newStock = Math.max(0, med.quantiteStock - quantity);
+      const updated = await updateMedicament(id, { quantiteStock: newStock });
+      set({ medicaments: updated });
+    }
   }
 }));

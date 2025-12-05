@@ -5,10 +5,21 @@ const MEDICAMENT_KEY = "medicaments";
 
 export const getMedicaments = async () => {
   let meds = await getItem(MEDICAMENT_KEY);
+
   if (!meds || meds.length === 0) {
     meds = preset;
     await saveItem(MEDICAMENT_KEY, meds);
+  } else {
+    // Sync: Add any new medications from preset that are missing in storage
+    const currentIds = meds.map(m => m.id);
+    const newItems = preset.filter(p => !currentIds.includes(p.id));
+
+    if (newItems.length > 0) {
+      meds = [...meds, ...newItems];
+      await saveItem(MEDICAMENT_KEY, meds);
+    }
   }
+
   return meds;
 };
 

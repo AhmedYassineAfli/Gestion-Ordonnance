@@ -2,7 +2,8 @@ import { create } from "zustand";
 import {
   getCommandes,
   addCommande,
-  updateCommandeStatus
+  updateCommandeStatus,
+  deleteCommande
 } from "../api/commandeService";
 
 export const useCommandeStore = create((set) => ({
@@ -22,6 +23,11 @@ export const useCommandeStore = create((set) => ({
 
   updateStatus: async (id, status) => {
     const updated = await updateCommandeStatus(id, status);
+    set({ commandes: updated });
+  },
+
+  removeCommande: async (id) => {
+    const updated = await deleteCommande(id);
     set({ commandes: updated });
   }
 }));

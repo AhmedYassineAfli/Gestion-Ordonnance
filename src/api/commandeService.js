@@ -21,3 +21,10 @@ export const updateCommandeStatus = async (id, status) => {
   await saveItem(COMMANDE_KEY, newList);
   return newList;
 };
+
+export const deleteCommande = async (id) => {
+  const cmds = await getCommandes();
+  const newList = cmds.filter((c) => c.id !== id);
+  await saveItem(COMMANDE_KEY, newList);
+  return newList;
+};

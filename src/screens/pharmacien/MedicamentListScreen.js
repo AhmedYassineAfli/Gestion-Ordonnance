@@ -5,6 +5,8 @@ import Button from "../../components/common/Button";
 import Card from "../../components/common/Card";
 import { colors, spacing, typography } from "../../styles/theme";
 
+import { LinearGradient } from "expo-linear-gradient";
+
 export default function MedicamentListScreen({ navigation }) {
   const { medicaments, loadMedicaments } = useMedicamentStore();
 
@@ -37,40 +39,41 @@ export default function MedicamentListScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Stock Médicaments</Text>
-        <Text style={styles.subtitle}>Gérez votre inventaire</Text>
-      </View>
+    <LinearGradient colors={[colors.bgGradientStart, colors.bgGradientEnd]} style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Stock Médicaments</Text>
+          <Text style={styles.subtitle}>Gérez votre inventaire</Text>
+        </View>
 
-      <View style={styles.actionContainer}>
-        <Button
-          title="➕ Ajouter un médicament"
-          onPress={() => navigation.navigate("MedicamentForm", { mode: "create" })}
+        <View style={styles.actionContainer}>
+          <Button
+            title="➕ Ajouter un médicament"
+            onPress={() => navigation.navigate("MedicamentForm", { mode: "create" })}
+          />
+        </View>
+
+        <FlatList
+          data={medicaments}
+          keyExtractor={(item) => item.id}
+          renderItem={renderItem}
+          contentContainerStyle={styles.list}
+          showsVerticalScrollIndicator={false}
         />
-      </View>
-
-      <FlatList
-        data={medicaments}
-        keyExtractor={(item) => item.id}
-        renderItem={renderItem}
-        contentContainerStyle={styles.list}
-        showsVerticalScrollIndicator={false}
-      />
-    </SafeAreaView>
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background
+  },
+  safeArea: {
+    flex: 1,
   },
   header: {
     padding: spacing.l,
-    backgroundColor: colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
   },
   title: {
     ...typography.h1,

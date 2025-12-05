@@ -7,7 +7,7 @@ export const useAuthStore = create((set) => ({
   user: null,
   isInitialized: false,
 
-  // Initialize auth state from AsyncStorage on app startup
+  
   initializeAuth: async () => {
     try {
       const savedUser = await AsyncStorage.getItem(USER_KEY);

@@ -5,6 +5,8 @@ import { useAuthStore } from "../../store/authStore";
 import Card from "../../components/common/Card";
 import { colors, spacing, typography } from "../../styles/theme";
 
+import { LinearGradient } from "expo-linear-gradient";
+
 export default function CommandeListScreen({ navigation }) {
   const { commandes, loadCommandes, loading } = useCommandeStore();
   const user = useAuthStore((state) => state.user);
@@ -18,7 +20,9 @@ export default function CommandeListScreen({ navigation }) {
   const getStatusColor = (status) => {
     switch (status) {
       case 'en_attente': return colors.warning;
-      case 'prete': return colors.primary;
+      case 'reçue': return colors.secondary;
+      case 'en_preparation': return colors.primary;
+      case 'prête': return colors.success;
       case 'livree': return colors.success;
       default: return colors.textLight;
     }
@@ -48,37 +52,38 @@ export default function CommandeListScreen({ navigation }) {
   );
 
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Mes Commandes</Text>
-        <Text style={styles.subtitle}>Suivi de vos livraisons</Text>
-      </View>
+    <LinearGradient colors={[colors.bgGradientStart, colors.bgGradientEnd]} style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.header}>
+          <Text style={styles.title}>Mes Commandes</Text>
+          <Text style={styles.subtitle}>Suivi de vos livraisons</Text>
+        </View>
 
-      {loading ? (
-        <Text style={styles.loading}>Chargement...</Text>
-      ) : (
-        <FlatList
-          data={mine}
-          keyExtractor={(item) => item.id}
-          renderItem={renderItem}
-          contentContainerStyle={styles.list}
-          showsVerticalScrollIndicator={false}
-        />
-      )}
-    </SafeAreaView>
+        {loading ? (
+          <Text style={styles.loading}>Chargement...</Text>
+        ) : (
+          <FlatList
+            data={mine}
+            keyExtractor={(item) => item.id}
+            renderItem={renderItem}
+            contentContainerStyle={styles.list}
+            showsVerticalScrollIndicator={false}
+          />
+        )}
+      </SafeAreaView>
+    </LinearGradient>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background
+  },
+  safeArea: {
+    flex: 1,
   },
   header: {
     padding: spacing.l,
-    backgroundColor: colors.surface,
-    borderBottomWidth: 1,
-    borderBottomColor: colors.border,
   },
   title: {
     ...typography.h1,

@@ -1,33 +1,34 @@
 export const colors = {
-  // Primary Palette - Modern Medical Teal
-  primary: "#0D9488", // Teal 600
-  primaryLight: "#5EEAD4", // Teal 300
-  primaryDark: "#115E59", // Teal 800
-  primaryBg: "#F0FDFA", // Teal 50
+  // Primary Palette - Modern Cyan/Turquoise
+  primary: "#06B6D4", // Cyan 500
+  primaryLight: "#67E8F9", // Cyan 300
+  primaryDark: "#0E7490", // Cyan 700
+  primaryBg: "#ECFEFF", // Cyan 50
 
-  // Secondary Palette - Trust Blue
-  secondary: "#3B82F6", // Blue 500
-  secondaryLight: "#93C5FD", // Blue 300
-  secondaryDark: "#1E40AF", // Blue 800
-  secondaryBg: "#EFF6FF", // Blue 50
+  // Secondary Palette - Deep Ocean Blue
+  secondary: "#0284C7", // Sky 600
+  secondaryLight: "#7DD3FC", // Sky 300
+  secondaryDark: "#075985", // Sky 800
+  secondaryBg: "#F0F9FF", // Sky 50
 
-  // Accent Palette
-  accent: "#F43F5E", // Rose 500
-  accentLight: "#FDA4AF", // Rose 300
-  accentBg: "#FFF1F2", // Rose 50
+  // Accent Palette - Coral/Orange
+  accent: "#F97316", // Orange 500
+  accentLight: "#FDBA74", // Orange 300
+  accentBg: "#FFF7ED", // Orange 50
 
   // Neutrals & Glassmorphism
   background: "#F8FAFC", // Slate 50 - Main background
   surface: "#FFFFFF",
   surfaceHighlight: "#F1F5F9", // Slate 100
-  glass: "rgba(255, 255, 255, 0.9)",
-  glassBorder: "rgba(255, 255, 255, 0.6)",
-  overlay: "rgba(15, 23, 42, 0.6)", // Slate 900 with opacity
+  glass: "rgba(255, 255, 255, 0.85)",
+  glassBorder: "rgba(6, 182, 212, 0.2)", // Cyan with opacity
+  overlay: "rgba(14, 116, 144, 0.7)", // Cyan dark with opacity
 
   // Text Colors
   text: "#0F172A", // Slate 900
   textSecondary: "#475569", // Slate 600
   textTertiary: "#94A3B8", // Slate 400
+  textLight: "#64748B", // Slate 500
   textInverted: "#FFFFFF",
 
   // Borders
@@ -42,13 +43,13 @@ export const colors = {
   warningBg: "#FFFBEB", // Amber 50
   error: "#EF4444", // Red 500
   errorBg: "#FEF2F2", // Red 50
-  info: "#3B82F6", // Blue 500
-  infoBg: "#EFF6FF", // Blue 50
+  info: "#06B6D4", // Cyan 500
+  infoBg: "#ECFEFF", // Cyan 50
 
-  // Gradients
-  gradientStart: "#0D9488",
-  gradientEnd: "#2DD4BF", // Teal 400
-  bgGradientStart: "#F0FDFA", // Teal 50
+  // Gradients - Modern Cyan Theme
+  gradientStart: "#06B6D4", // Cyan 500
+  gradientEnd: "#67E8F9", // Cyan 300
+  bgGradientStart: "#ECFEFF", // Cyan 50
   bgGradientEnd: "#F8FAFC", // Slate 50
 };
 
@@ -131,28 +132,28 @@ export const shadows = {
   small: {
     shadowColor: colors.primaryDark,
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.05,
+    shadowOpacity: 0.08,
     shadowRadius: 4,
     elevation: 2,
   },
   medium: {
     shadowColor: colors.primaryDark,
     shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.08,
+    shadowOpacity: 0.12,
     shadowRadius: 12,
     elevation: 4,
   },
   large: {
     shadowColor: colors.primaryDark,
     shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.12,
+    shadowOpacity: 0.15,
     shadowRadius: 24,
     elevation: 8,
   },
   xl: {
     shadowColor: colors.primaryDark,
     shadowOffset: { width: 0, height: 20 },
-    shadowOpacity: 0.15,
+    shadowOpacity: 0.18,
     shadowRadius: 40,
     elevation: 16,
   },

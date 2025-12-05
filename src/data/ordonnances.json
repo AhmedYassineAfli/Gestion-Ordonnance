@@ -1,5 +1,59 @@
 [
   {
+    "id": "o001",
+    "patientId": "u_patient_demo",
+    "medecinId": "u_medecin_demo",
+    "medicaments": [
+      {
+        "idMedicament": "m001",
+        "quantiteParJour": 2,
+        "duree": 7
+      },
+      {
+        "idMedicament": "m002",
+        "quantiteParJour": 1,
+        "duree": 5
+      }
+    ],
+    "date": "2025-01-15"
+  },
+  {
+    "id": "o002",
+    "patientId": "u_patient_demo",
+    "medecinId": "u_medecin_demo",
+    "medicaments": [
+      {
+        "idMedicament": "m003",
+        "quantiteParJour": 3,
+        "duree": 10
+      }
+    ],
+    "date": "2025-01-10"
+  },
+  {
+    "id": "o003",
+    "patientId": "u_patient_demo",
+    "medecinId": "u_medecin_demo",
+    "medicaments": [
+      {
+        "idMedicament": "m001",
+        "quantiteParJour": 1,
+        "duree": 14
+      },
+      {
+        "idMedicament": "m004",
+        "quantiteParJour": 2,
+        "duree": 7
+      },
+      {
+        "idMedicament": "m002",
+        "quantiteParJour": 1,
+        "duree": 7
+      }
+    ],
+    "date": "2025-01-05"
+  },
+  {
     "id": "o888",
     "patientId": "u_patient_demo",
     "medecinId": "u_medecin_demo",

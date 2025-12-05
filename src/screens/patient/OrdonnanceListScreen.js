@@ -17,7 +17,10 @@ export default function OrdonnanceListScreen({ navigation }) {
     const load = async () => {
       setLoading(true);
       const data = await getOrdonnances();
+      console.log("All ordonnances:", data);
+      console.log("Current user:", user);
       const mine = data.filter((o) => o.patientId === user.id);
+      console.log("Filtered ordonnances:", mine);
       setOrdonnances(mine);
       setLoading(false);
     };
@@ -45,11 +48,6 @@ export default function OrdonnanceListScreen({ navigation }) {
   return (
     <LinearGradient colors={[colors.bgGradientStart, colors.bgGradientEnd]} style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <View style={styles.header}>
-          <Text style={styles.title}>Mes Ordonnances</Text>
-          <Text style={styles.subtitle}>Retrouvez votre historique médical</Text>
-        </View>
-
         <View style={styles.actionContainer}>
           <Button
             title="📦 Voir mes commandes"
@@ -60,6 +58,14 @@ export default function OrdonnanceListScreen({ navigation }) {
 
         {loading ? (
           <Text style={styles.loading}>Chargement...</Text>
+        ) : ordonnances.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyIcon}>📋</Text>
+            <Text style={styles.emptyTitle}>Aucune ordonnance</Text>
+            <Text style={styles.emptyText}>
+              Vous n'avez pas encore d'ordonnances médicales.
+            </Text>
+          </View>
         ) : (
           <FlatList
             data={ordonnances}
@@ -83,7 +89,7 @@ const styles = StyleSheet.create({
   },
   header: {
     padding: spacing.l,
-    
+
   },
   title: {
     ...typography.h1,
@@ -138,5 +144,28 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginTop: spacing.xl,
     color: colors.textLight,
-  }
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: "center",
+    alignItems: "center",
+    padding: spacing.xl,
+    marginTop: spacing.xxxl,
+  },
+  emptyIcon: {
+    fontSize: 64,
+    marginBottom: spacing.l,
+  },
+  emptyTitle: {
+    ...typography.h2,
+    color: colors.text,
+    marginBottom: spacing.s,
+    textAlign: "center",
+  },
+  emptyText: {
+    ...typography.body,
+    color: colors.textSecondary,
+    textAlign: "center",
+    lineHeight: 24,
+  },
 });

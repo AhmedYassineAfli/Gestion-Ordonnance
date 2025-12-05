@@ -55,10 +55,10 @@ const styles = StyleSheet.create({
     color: colors.primaryDark,
   },
   inputContainer: {
-    backgroundColor: "#F8FAFC", // Slate 50 - slightly gray to stand out
+    backgroundColor: "#F8FAFC", // Slate 50
     borderRadius: borderRadius.m,
     borderWidth: 1.5,
-    borderColor: "#CBD5E1", // Slate 300 - darker border for visibility
+    borderColor: "#CBD5E1", // Slate 300
     ...shadows.small,
   },
   inputContainerFocused: {

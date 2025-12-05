@@ -1,17 +1,16 @@
 import React, { useState, useEffect, useRef } from "react";
-import { View, Text, StyleSheet, SafeAreaView, TouchableOpacity, Alert, Animated, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { View, Text, StyleSheet, SafeAreaView, Alert, Animated, KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
 import Card from "../../components/common/Card";
 import { useAuthStore } from "../../store/authStore";
-import { colors, spacing, typography, borderRadius, shadows } from "../../styles/theme";
+import { colors, spacing, typography, shadows } from "../../styles/theme";
 
 export default function LoginScreen() {
   const login = useAuthStore((state) => state.login);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [selectedRole, setSelectedRole] = useState("patient");
   const [isLoading, setIsLoading] = useState(false);
 
   // Animations
@@ -48,22 +47,35 @@ export default function LoginScreen() {
 
     // Simulate network delay for better UX
     setTimeout(async () => {
-      let userId = `u_${selectedRole}_${Date.now()}`;
-      let userName = selectedRole === "patient" ? email.split("@")[0] : "Pharmacie " + email.split("@")[0];
+      const emailLower = email.toLowerCase().trim();
+      let userId, userName, role;
 
-      if (selectedRole === "patient" && email.toLowerCase().trim() === "patient@slimen.com") {
+      // Automatic role detection based on email
+      if (emailLower === "yassin@gmail.com") {
         userId = "u_patient_demo";
-        userName = "Sofien Patient";
-      } else if (selectedRole === "pharmacien" && email.toLowerCase().trim() === "pharma@chbichib.com") {
+        userName = "Yassin Patient";
+        role = "patient";
+      } else if (emailLower === "jacem@gmail.com") {
         userId = "ph001";
-        userName = "Pharmacie Centrale (Démo)";
+        userName = "Jacem Pharmacien";
+        role = "pharmacien";
+      } else {
+        if (emailLower.includes('pharma') || emailLower.includes('ph@')) {
+          role = "pharmacien";
+          userId = `ph_${Date.now()}`;
+          userName = "Pharmacie " + email.split("@")[0];
+        } else {
+          role = "patient";
+          userId = `u_patient_${Date.now()}`;
+          userName = email.split("@")[0];
+        }
       }
 
       const user = {
         id: userId,
-        role: selectedRole,
+        role: role,
         name: userName,
-        email: email.toLowerCase().trim()
+        email: emailLower
       };
 
       await login(user);
@@ -85,7 +97,7 @@ export default function LoginScreen() {
 
             <Animated.View style={[styles.header, { opacity: fadeAnim, transform: [{ translateY: slideAnim }] }]}>
               <View style={styles.iconContainer}>
-                <Text style={styles.icon}>💊</Text>
+                <Text style={styles.icon}>💉</Text>
               </View>
               <Text style={styles.title}>Ordonnances</Text>
               <Text style={styles.subtitle}>Votre santé, simplifiée.</Text>
@@ -94,43 +106,6 @@ export default function LoginScreen() {
             <Card variant="glass" style={styles.formCard} delay={200}>
               <Text style={styles.sectionTitle}>Bienvenue</Text>
               <Text style={styles.sectionSubtitle}>Connectez-vous à votre espace</Text>
-
-             
-              <View style={styles.roleContainer}>
-                <TouchableOpacity
-                  style={[
-                    styles.roleButton,
-                    selectedRole === "patient" && styles.roleButtonActive
-                  ]}
-                  onPress={() => setSelectedRole("patient")}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.roleIcon}>👤</Text>
-                  <Text style={[
-                    styles.roleText,
-                    selectedRole === "patient" && styles.roleTextActive
-                  ]}>
-                    Patient
-                  </Text>
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={[
-                    styles.roleButton,
-                    selectedRole === "pharmacien" && styles.roleButtonActive
-                  ]}
-                  onPress={() => setSelectedRole("pharmacien")}
-                  activeOpacity={0.8}
-                >
-                  <Text style={styles.roleIcon}>🏥</Text>
-                  <Text style={[
-                    styles.roleText,
-                    selectedRole === "pharmacien" && styles.roleTextActive
-                  ]}>
-                    Pharmacien
-                  </Text>
-                </TouchableOpacity>
-              </View>
 
               <View style={styles.inputs}>
                 <Input
@@ -160,16 +135,7 @@ export default function LoginScreen() {
                 size="large"
                 style={styles.loginButton}
               />
-
-              
             </Card>
-
-            <Animated.View style={[styles.footer, { opacity: fadeAnim }]}>
-              <Text style={styles.footerText}>Pas encore de compte ? </Text>
-              <TouchableOpacity>
-                <Text style={styles.footerLink}>S'inscrire</Text>
-              </TouchableOpacity>
-            </Animated.View>
 
           </ScrollView>
         </KeyboardAvoidingView>
@@ -236,67 +202,10 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginBottom: spacing.xl,
   },
-  roleContainer: {
-    flexDirection: "row",
-    gap: spacing.m,
-    marginBottom: spacing.l,
-  },
-  roleButton: {
-    flex: 1,
-    paddingVertical: spacing.m,
-    paddingHorizontal: spacing.s,
-    borderRadius: borderRadius.m,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.background,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  roleButtonActive: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primaryBg,
-    ...shadows.small,
-  },
-  roleIcon: {
-    fontSize: 24,
-    marginBottom: spacing.xs,
-  },
-  roleText: {
-    ...typography.body,
-    fontWeight: "600",
-    color: colors.textSecondary,
-  },
-  roleTextActive: {
-    color: colors.primaryDark,
-    fontWeight: "700",
-  },
   inputs: {
     marginBottom: spacing.m,
   },
   loginButton: {
     marginTop: spacing.s,
-  },
-  forgotPassword: {
-    alignItems: "center",
-    marginTop: spacing.m,
-  },
-  forgotPasswordText: {
-    ...typography.caption,
-    color: colors.primary,
-    fontWeight: "600",
-  },
-  footer: {
-    flexDirection: "row",
-    justifyContent: "center",
-    marginTop: spacing.l,
-  },
-  footerText: {
-    ...typography.body,
-    color: colors.textSecondary,
-  },
-  footerLink: {
-    ...typography.body,
-    color: colors.primary,
-    fontWeight: "700",
   },
 });

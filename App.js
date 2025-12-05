@@ -23,7 +23,7 @@ export default function App() {
   if (!isReady) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color="#0891B2" />
+        <ActivityIndicator size="large" color="#06B6D4" />
       </View>
     );
   }
@@ -41,6 +41,6 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#F0F9FF",
+    backgroundColor: "#ECFEFF",
   },
 });
